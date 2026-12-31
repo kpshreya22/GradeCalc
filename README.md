@@ -63,3 +63,13 @@ GradeCalc/
 
 The main objective of GradeCalc is to make academic calculations easier for students and help them plan their future semester performance.
 
+## Screenshots
+
+### Desktop View
+![Desktop Screenshot](assets/images/desktop.png)
+
+### Mobile View
+![Mobile Screenshot](assets/images/mobile.png)
+
+## Live Demo
+https://kpshreya22.github.io/GradeCalc/
