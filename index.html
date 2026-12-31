@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GradeCalc - CGPA Calculator</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header id="top">
+
+        <h1>GradeCalc</h1>
+
+        <p>Smart CGPA Calculator and Target Planner</p>
+
+        <!-- Navigation Bar -->
+        <nav aria-label="Main navigation">
+
+            <a href="#calculator">Calculator</a>
+
+            <a href="#summary">Summary</a>
+
+            <a href="#arrears">Arrears</a>
+
+            <a href="#planner">Planner</a>
+
+            <a href="#guide">Guide</a>
+
+        </nav>
+
+        <!-- Theme Toggle Button -->
+        <button
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+        >
+            Dark Mode
+        </button>
+
+    </header>
+
+    <!-- Main Website Content -->
+    <main>
+
+        <section id="welcome">
+
+            <h2>Welcome to GradeCalc!</h2>
+
+            <p>
+                Calculate your SGPA and CGPA,
+                track your academic performance
+                and plan your target grades.
+            </p>
+
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator">
+
+            <h2>SGPA Calculator</h2>
+
+            <p>
+                Select your department and regulation
+                to calculate your semester grades.
+            </p>
+
+            <!-- Department Selection -->
+            <div>
+
+                <label for="department">Select Department:</label>
+
+                <select id="department" name="department">
+                    <option value="">Choose Department</option>
+                </select>
+
+            </div>
+
+            <!-- Regulation Selection -->
+            <div>
+
+                <label for="regulation">Select Regulation:</label>
+
+                <select id="regulation" name="regulation">
+                    <option value="">Choose Regulation</option>
+                </select>
+
+            </div>
+
+            <!-- Semester Selection -->
+            <div>
+
+                <h3>Select Semester</h3>
+
+                <div id="semester-tabs">
+
+                    <button type="button" data-semester="1">Semester 1</button>
+
+                    <button type="button" data-semester="2">Semester 2</button>
+
+                    <button type="button" data-semester="3">Semester 3</button>
+
+                    <button type="button" data-semester="4">Semester 4</button>
+
+                    <button type="button" data-semester="5">Semester 5</button>
+
+                    <button type="button" data-semester="6">Semester 6</button>
+
+                    <button type="button" data-semester="7">Semester 7</button>
+
+                    <button type="button" data-semester="8">Semester 8</button>
+
+                </div>
+
+            </div>
+
+            <!-- Subject Grade Table -->
+            <div>
+
+                <h3>Subject Details</h3>
+
+                <p id="curriculum-status" role="status">
+                    Select your department and regulation to load subjects.
+                </p>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                            <th>Grade Points</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="subject-table-body">
+
+                        <tr>
+                            <td colspan="5">
+                                Subjects will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Calculate SGPA -->
+            <div>
+
+                <button type="button" id="calculate-sgpa">
+                    Calculate SGPA
+                </button>
+
+                <h3>Your SGPA</h3>
+
+                <p id="sgpa-result" aria-live="polite">
+                    Your SGPA will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CGPA Summary Section -->
+        <section id="summary">
+
+            <h2>Academic Performance Summary</h2>
+
+            <p>
+                View your semester-wise academic performance
+                and overall CGPA.
+            </p>
+
+            <!-- Overall CGPA -->
+            <div>
+
+                <h3>Overall CGPA</h3>
+
+                <p id="overall-cgpa" aria-live="polite">
+                    0.00
+                </p>
+
+                <p id="total-credits-earned">
+                    Total Credits Earned: 0
+                </p>
+
+            </div>
+
+            <!-- Semester Summary Table -->
+            <div>
+
+                <h3>Semester-wise Performance</h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Semester</th>
+                            <th>Credits Registered</th>
+                            <th>Credits Earned</th>
+                            <th>SGPA</th>
+                            <th>Arrears</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="semester-summary-body">
+
+                        <tr>
+                            <td colspan="5">
+                                Your semester results will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Arrear Tracker Section -->
+        <section id="arrears">
+
+            <h2>Arrear Tracker</h2>
+
+            <p>
+                Track your arrears and update your grades
+                after successfully clearing a subject.
+            </p>
+
+            <!-- Arrear Status -->
+            <div>
+
+                <h3>My Arrears</h3>
+
+                <p id="arrear-status" role="status">
+                    No arrear information available yet.
+                </p>
+
+            </div>
+
+            <!-- Arrear Details Table -->
+            <div>
+
+                <h3>Arrear Subject Details</h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Subject Code</th>
+                            <th>Subject Name</th>
+                            <th>Semester</th>
+                            <th>Credits</th>
+                            <th>Current Grade</th>
+                            <th>Re-attempt Grade</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="arrear-table-body">
+
+                        <tr>
+                            <td colspan="7">
+                                Your arrear subjects will appear here.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Cleared Arrears -->
+            <div>
+
+                <h3>Cleared Arrears</h3>
+
+                <p id="cleared-arrear-status">
+                    No cleared arrears yet.
+                </p>
+
+                <ul id="cleared-arrear-list">
+
+                </ul>
+
+            </div>
+
+            <!-- Save Updated Grades -->
+            <div>
+
+                <button type="button" id="save-arrear-grades">
+                    Save Updated Grades
+                </button>
+
+                <p id="arrear-save-status" role="status" aria-live="polite">
+                    Updated grades will appear here after saving.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Target CGPA Planner Section -->
+        <section id="planner">
+
+            <h2>Target CGPA Planner</h2>
+
+            <p>
+                Plan your academic performance and find
+                the SGPA required to achieve your target CGPA.
+            </p>
+
+            <!-- Target CGPA Input -->
+            <div>
+
+                <label for="target-cgpa">
+                    Enter Your Target CGPA:
+                </label>
+
+                <input
+                    type="number"
+                    id="target-cgpa"
+                    min="5"
+                    max="10"
+                    step="0.01"
+                    placeholder="Example: 9.00"
+                >
+
+            </div>
+
+            <!-- Remaining Semester Details -->
+            <div>
+
+                <h3>Remaining Academic Details</h3>
+
+                <p id="remaining-semesters">
+                    Remaining semesters will be calculated automatically.
+                </p>
+
+                <p id="remaining-credits">
+                    Remaining credits: 0
+                </p>
+
+            </div>
+
+            <!-- Calculate Target SGPA -->
+            <div>
+
+                <button type="button" id="calculate-target">
+                    Calculate Required SGPA
+                </button>
+
+                <h3>Your Target Result</h3>
+
+                <p id="target-result" aria-live="polite">
+                    Your required SGPA will appear here.
+                </p>
+
+            </div>
+
+            <!-- CGPA to Percentage Converter -->
+            <div>
+
+                <h3>CGPA to Percentage Converter</h3>
+
+                <label for="percentage-cgpa">
+                    Enter Your CGPA:
+                </label>
+
+                <input
+                    type="number"
+                    id="percentage-cgpa"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    placeholder="Example: 8.50"
+                >
+
+                <label for="percentage-multiplier">
+                    Percentage Formula Multiplier:
+                </label>
+
+                <input
+                    type="number"
+                    id="percentage-multiplier"
+                    min="0"
+                    step="0.01"
+                    value="10"
+                >
+
+                <button type="button" id="convert-percentage">
+                    Convert to Percentage
+                </button>
+
+                <p id="percentage-result" aria-live="polite">
+                    Your percentage will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Grade Guide Section -->
+        <section id="guide">
+
+            <h2>Grade Point Guide</h2>
+
+            <p>
+                Understand the grading system used
+                to calculate your SGPA and CGPA.
+            </p>
+
+            <!-- Grade Point Table -->
+            <div>
+
+                <h3>Grade and Grade Points</h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Grade</th>
+                            <th>Grade Points</th>
+                            <th>Performance</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>O</td>
+                            <td>10</td>
+                            <td>Outstanding</td>
+                        </tr>
+
+                        <tr>
+                            <td>A+</td>
+                            <td>9</td>
+                            <td>Excellent</td>
+                        </tr>
+
+                        <tr>
+                            <td>A</td>
+                            <td>8</td>
+                            <td>Very Good</td>
+                        </tr>
+
+                        <tr>
+                            <td>B+</td>
+                            <td>7</td>
+                            <td>Good</td>
+                        </tr>
+
+                        <tr>
+                            <td>B</td>
+                            <td>6</td>
+                            <td>Above Average</td>
+                        </tr>
+
+                        <tr>
+                            <td>C</td>
+                            <td>5</td>
+                            <td>Average</td>
+                        </tr>
+
+                        <tr>
+                            <td>U</td>
+                            <td>0</td>
+                            <td>Arrear</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Non-credit Course Information -->
+            <div>
+
+                <h3>Non-credit Courses</h3>
+
+                <p>
+                    Non-credit courses are evaluated using
+                    Pass or Fail status and are excluded
+                    from SGPA and CGPA calculations.
+                </p>
+
+            </div>
+
+            <!-- Explainer Video -->
+            <div>
+
+                <h3>Understanding SGPA and CGPA</h3>
+
+                <p>
+                    Watch this video to understand
+                    the basics of semester and cumulative
+                    grade point calculations.
+                </p>
+
+                <iframe
+                    width="560"
+                    height="315"
+                    src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                    title="SGPA and CGPA Explanation Video"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Website Footer -->
+    <footer id="footer">
+
+        <p>
+            &copy; 2026 GradeCalc.
+            All Rights Reserved.
+        </p>
+
+        <!-- Simulate Server Error -->
+        <div>
+
+            <input
+                type="checkbox"
+                id="simulate-server-error"
+            >
+
+            <label for="simulate-server-error">
+                Simulate server error
+            </label>
+
+        </div>
+
+        <!-- Back to Top -->
+        <a href="#top">
+            Back to Top ↑
+        </a>
+
+    </footer>
+
+    <!-- JavaScript File -->
+    <script type="module" src="./js/app.js"></script>
+
+</body>
+
+</html>

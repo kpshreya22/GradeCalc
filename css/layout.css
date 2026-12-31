@@ -1,0 +1,120 @@
+
+/* =====================================
+   GradeCalc - Layout Styles
+   ===================================== */
+
+/* Header */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-3) 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-card);
+}
+
+/* Logo or website title */
+
+header h1 {
+    color: var(--color-primary);
+    margin: 0;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+nav a {
+    color: var(--color-text);
+    font-weight: 600;
+    padding: var(--space-2);
+    border-radius: var(--radius-small);
+}
+
+nav a:hover {
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+}
+
+/* Theme button */
+
+#theme-toggle {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    padding: 0.65rem 1rem;
+}
+
+/* Main content */
+
+main {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: var(--space-5) 0;
+}
+
+/* Individual sections */
+
+section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: 110px;
+}
+
+/* Section headings */
+
+section > h2 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--space-2);
+}
+
+/* Content inside sections */
+
+section > div {
+    margin-top: var(--space-4);
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-5);
+    text-align: center;
+}
+
+footer p {
+    margin-bottom: var(--space-2);
+}
+
+/* Footer controls */
+
+footer div {
+    margin: var(--space-3) 0;
+}
+
+/* Back to top */
+
+footer a {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-weight: 600;
+}

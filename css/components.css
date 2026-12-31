@@ -1,0 +1,258 @@
+
+/* =====================================
+   GradeCalc - Component Styles
+   ===================================== */
+
+/* General buttons */
+
+button {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    padding: 0.75rem 1.2rem;
+    font-weight: 600;
+    margin: var(--space-1);
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+/* Input labels */
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+}
+
+/* Input fields */
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem;
+    margin-bottom: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* Checkbox */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Tables */
+
+table {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    margin-top: var(--space-3);
+}
+
+/* Table headings */
+
+th {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    padding: var(--space-3);
+    text-align: left;
+}
+
+/* Table cells */
+
+td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+/* Alternate rows */
+
+tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+}
+
+/* Table hover */
+
+tbody tr:hover {
+    background-color: var(--color-surface-alt);
+}
+
+/* General cards */
+
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-normal);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* CGPA display */
+
+#overall-cgpa {
+    color: var(--color-success);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Result messages */
+
+#target-result,
+#percentage-result,
+#arrear-status,
+#arrear-save-status {
+    padding: var(--space-3);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface-alt);
+    margin-top: var(--space-2);
+}
+
+/* Grade badges */
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Success message */
+
+.success {
+    color: var(--color-success);
+}
+
+/* Warning message */
+
+.warning {
+    color: var(--color-warning);
+}
+
+/* Error message */
+
+.error {
+    color: var(--color-error);
+}
+
+/* Semester tabs */
+
+.semester-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.semester-tabs button.active {
+    background-color: var(--color-secondary);
+}
+
+/* Toast notifications */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 350px;
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border-left: 5px solid var(--color-primary);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+    animation: toast-appear 0.3s ease;
+}
+
+/* Toast status colours */
+
+.toast.success {
+    border-left-color: var(--color-success);
+}
+
+.toast.warning {
+    border-left-color: var(--color-warning);
+}
+
+.toast.error {
+    border-left-color: var(--color-error);
+}
+
+/* Toast animation */
+
+@keyframes toast-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading indicator */
+
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Spinner */
+
+.spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Video */
+
+iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: var(--radius-medium);
+    margin-top: var(--space-3);
+}
+
+/* Disabled controls */
+
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

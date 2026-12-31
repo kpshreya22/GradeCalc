@@ -1,0 +1,132 @@
+
+/* =====================================
+   GradeCalc - Responsive Design
+   ===================================== */
+
+/* Mobile-first default styles */
+
+main {
+    width: 94%;
+}
+
+section {
+    padding: var(--space-3);
+}
+
+header {
+    align-items: flex-start;
+}
+
+nav {
+    width: 100%;
+    gap: var(--space-1);
+}
+
+nav a {
+    font-size: 0.9rem;
+}
+
+/* Tables can scroll on small screens */
+
+section div:has(table) {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    min-width: 550px;
+}
+
+/* Mobile input sizing */
+
+input,
+select {
+    max-width: 100%;
+}
+
+/* Small mobile screens */
+
+@media (min-width: 600px) {
+
+    main {
+        width: 90%;
+    }
+
+    section {
+        padding: var(--space-4);
+    }
+
+    header {
+        align-items: center;
+    }
+
+    nav {
+        width: auto;
+        gap: var(--space-2);
+    }
+
+}
+
+/* Tablet screens */
+
+@media (min-width: 900px) {
+
+    main {
+        width: 90%;
+    }
+
+    section {
+        padding: var(--space-5);
+    }
+
+    header {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    nav {
+        gap: var(--space-3);
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+}
+
+/* Large desktop screens */
+
+@media (min-width: 1200px) {
+
+    main {
+        max-width: var(--container-width);
+    }
+
+    section {
+        padding: var(--space-5);
+    }
+
+    header {
+        padding-left: calc((100% - 1200px) / 2);
+        padding-right: calc((100% - 1200px) / 2);
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
